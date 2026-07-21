@@ -22,9 +22,7 @@ The final physical design output is:
     6_final.gds
 
 
-============================================================
-1. PROJECT OVERVIEW
-============================================================
+## 1. PROJECT OVERVIEW
 
 This project demonstrates a complete ASIC RTL-to-GDSII implementation flow.
 
@@ -88,9 +86,8 @@ The final output is:
     6_final.gds
 
 
-============================================================
-2. DESIGN
-============================================================
+
+## 2. DESIGN
 
 The design implemented in this project is an 32-bit
 Multiply-Accumulate (MAC) block.
@@ -119,9 +116,9 @@ The RTL source code is available in:
     rtl/
 
 
-============================================================
-3. RTL SOURCE FILES
-============================================================
+
+## 3. RTL SOURCE FILES
+
 
 The main RTL files are:
 
@@ -142,9 +139,9 @@ The complete RTL source is available in:
     rtl/
 
 
-============================================================
-4. RTL TESTBENCH
-============================================================
+
+## 4. RTL TESTBENCH
+
 
 The RTL testbench is:
 
@@ -162,9 +159,8 @@ Waveforms were viewed using:
     GTKWave
 
 
-============================================================
-5. DEVELOPMENT ENVIRONMENT
-============================================================
+## 5. DEVELOPMENT ENVIRONMENT
+
 
 The project was developed on Windows using WSL2.
 
@@ -194,9 +190,9 @@ Docker was used to provide a consistent environment for the
 OpenROAD Flow Scripts and required dependencies.
 
 
-============================================================
-6. TOOLS USED
-============================================================
+
+## 6. TOOLS USED
+
 
 Tool                 Purpose
 ------------------------------------------------------------
@@ -212,9 +208,9 @@ GNU Make             Flow automation
 Tcl                  OpenROAD flow scripting
 
 
-============================================================
-7. TECHNOLOGY
-============================================================
+
+## 7. TECHNOLOGY
+
 
 The physical design was implemented using:
 
@@ -231,9 +227,9 @@ The flow used the SKY130 standard-cell library and technology
 files required by OpenROAD.
 
 
-============================================================
-8. PROJECT DIRECTORY
-============================================================
+
+## 8. PROJECT DIRECTORY
+
 
 The final project is organized as:
 
@@ -309,9 +305,9 @@ The final project is organized as:
         └── 10_troubleshooting.md
 
 
-============================================================
-9. ENVIRONMENT SETUP
-============================================================
+
+## 9. ENVIRONMENT SETUP
+
 
 The OpenROAD Flow Scripts environment was used for the ASIC
 physical design stages.
@@ -340,9 +336,9 @@ Detailed environment setup instructions are available in:
     docs/01_environment_setup.md
 
 
-============================================================
-10. RTL SIMULATION
-============================================================
+
+## 10. RTL SIMULATION
+
 
 Before synthesis, the MAC RTL was simulated.
 
@@ -381,9 +377,8 @@ Detailed documentation:
     docs/02_rtl_simulation.md
 
 
-============================================================
-11. YOSYS SYNTHESIS
-============================================================
+
+## 11. YOSYS SYNTHESIS
 
 After RTL verification, the design was synthesized using:
 
@@ -435,9 +430,9 @@ Detailed documentation:
     docs/03_yosys_synthesis.md
 
 
-============================================================
-12. DESIGN CONFIGURATION
-============================================================
+
+## 12. DESIGN CONFIGURATION
+
 
 The OpenROAD design configuration was stored in:
 
@@ -512,9 +507,9 @@ The configuration file tells the OpenROAD flow:
 - What placement density should be targeted
 
 
-============================================================
-13. TIMING CONSTRAINTS
-============================================================
+
+## 13. TIMING CONSTRAINTS
+
 
 The timing constraints were defined in:
 
@@ -549,9 +544,9 @@ The SDC file used in this project is:
     constraints/mac_top.sdc
 
 
-============================================================
-14. FLOORPLANNING
-============================================================
+
+## 14. FLOORPLANNING
+
 
 After synthesis, the design was converted into an initial
 physical layout.
@@ -584,9 +579,9 @@ Detailed documentation:
     docs/04_floorplanning.md
 
 
-============================================================
-15. PLACEMENT
-============================================================
+
+## 15. PLACEMENT
+
 
 After floorplanning, the standard cells were physically placed
 inside the core area.
@@ -630,9 +625,9 @@ Detailed documentation:
     docs/05_placement.md
 
 
-============================================================
-16. CLOCK TREE SYNTHESIS
-============================================================
+
+## 16. CLOCK TREE SYNTHESIS
+
 
 Clock Tree Synthesis, or CTS, was performed using OpenROAD.
 
@@ -669,9 +664,9 @@ Detailed documentation:
     docs/06_clock_tree_synthesis.md
 
 
-============================================================
-17. GLOBAL ROUTING
-============================================================
+
+## 17. GLOBAL ROUTING
+
 
 After placement and CTS, global routing was performed.
 
@@ -702,9 +697,9 @@ Detailed documentation:
     docs/07_global_routing.md
 
 
-============================================================
-18. DETAILED ROUTING
-============================================================
+
+## 18. DETAILED ROUTING
+
 
 The global routing result was passed to the detailed router.
 
@@ -734,9 +729,9 @@ Detailed documentation:
     docs/08_detailed_routing.md
 
 
-============================================================
-19. FILLER CELLS
-============================================================
+
+## 19. FILLER CELLS
+
 
 After routing, filler cells were inserted.
 
@@ -753,9 +748,9 @@ and:
     6_1_fill.odb
 
 
-============================================================
-20. FINAL MERGE
-============================================================
+
+## 20. FINAL MERGE
+
 
 After completing the physical implementation stages, the final
 physical design database was generated.
@@ -781,9 +776,9 @@ The final Verilog netlist was:
     6_final.v
 
 
-============================================================
-21. FINAL GDSII
-============================================================
+
+## 21. FINAL GDSII
+
 
 The final physical layout was exported to GDSII format.
 
@@ -809,9 +804,9 @@ Detailed documentation:
     docs/09_final_gds.md
 
 
-============================================================
-22. FINAL RESULTS
-============================================================
+
+## 22. FINAL RESULTS
+
 
 The final result directory contains:
 
@@ -850,9 +845,9 @@ The main outputs are:
     Final Verilog netlist after physical implementation.
 
 
-============================================================
-23. PHYSICAL DESIGN REPORTS
-============================================================
+
+## 23. PHYSICAL DESIGN REPORTS
+
 
 The repository contains reports generated throughout the physical
 design flow.
@@ -877,9 +872,9 @@ These reports provide evidence of the actual physical
 implementation process.
 
 
-============================================================
-24. PHYSICAL DESIGN SCREENSHOTS
-============================================================
+
+## 24. PHYSICAL DESIGN SCREENSHOTS
+
 
 The repository includes visual outputs generated during the
 physical design flow.
@@ -906,9 +901,9 @@ These visualizations provide evidence of:
 - Worst timing path
 
 
-============================================================
-25. MAIN PHYSICAL DESIGN COMMANDS
-============================================================
+
+## 25. MAIN PHYSICAL DESIGN COMMANDS
+
 
 The OpenROAD flow was executed using the Makefile.
 
@@ -938,9 +933,9 @@ The finish target executes the remaining final stages and
 generates the final outputs and reports.
 
 
-============================================================
-26. COMPLETE PHYSICAL DESIGN STAGE SEQUENCE
-============================================================
+
+## 26. COMPLETE PHYSICAL DESIGN STAGE SEQUENCE
+
 
 The actual OpenROAD Flow Scripts stages used were:
 
@@ -998,9 +993,9 @@ The actual OpenROAD Flow Scripts stages used were:
     6_final.gds
 
 
-============================================================
-27. TROUBLESHOOTING
-============================================================
+
+## 27. TROUBLESHOOTING
+
 
 During the implementation, several issues were encountered and
 debugged.
@@ -1111,9 +1106,9 @@ This successfully executed the remaining final stages:
 The final results were then generated successfully.
 
 
-============================================================
-28. FINAL GDS LOCATION
-============================================================
+
+## 28. FINAL GDS LOCATION
+
 
 The final GDSII file was located using:
 
@@ -1131,9 +1126,9 @@ The repository therefore contains the final physical layout
 generated by OpenROAD.
 
 
-============================================================
-29. REPRODUCIBILITY
-============================================================
+
+## 29. REPRODUCIBILITY
+
 
 The purpose of this repository is to preserve the complete
 project flow and provide sufficient information for another
@@ -1177,9 +1172,9 @@ The complete environment path used during the project was:
     GDSII
 
 
-============================================================
-30. DOCUMENTATION
-============================================================
+
+## 30. DOCUMENTATION
+
 
 Detailed documentation for every major stage is available in
 the docs directory.
@@ -1225,9 +1220,9 @@ Troubleshooting:
     docs/10_troubleshooting.md
 
 
-============================================================
-31. PROJECT OUTCOME
-============================================================
+
+## 31. PROJECT OUTCOME
+
 
 The 32-bit MAC design was successfully taken through a complete
 ASIC physical design flow.
@@ -1290,9 +1285,9 @@ The repository also contains the corresponding:
 - Physical design screenshots
 
 
-============================================================
-32. SKILLS DEMONSTRATED
-============================================================
+
+## 32. SKILLS DEMONSTRATED
+
 
 This project demonstrates hands-on experience with:
 
@@ -1330,11 +1325,11 @@ This project demonstrates hands-on experience with:
 - EDA flow debugging
 
 
-============================================================
-33. AUTHOR
-============================================================
 
-Harsha
+## 33. AUTHOR
+
+
+Marriwada Harshavardhan
 
 This project was developed as a hands-on ASIC/VLSI learning and
 portfolio project to understand the complete open-source
