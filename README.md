@@ -1,6 +1,6 @@
-# 8-bit MAC — Complete RTL-to-GDSII ASIC Flow Using Open-Source EDA Tools
+# 32-bit MAC — Complete RTL-to-GDSII ASIC Flow Using Open-Source EDA Tools
 
-A complete hands-on ASIC design project demonstrating the implementation of an 8-bit Multiply-Accumulate (MAC) design from Verilog RTL through RTL simulation, logic synthesis, physical design, routing, final reporting, and GDSII generation.
+A complete hands-on ASIC design project demonstrating the implementation of an 32-bit Multiply-Accumulate (MAC) design from Verilog RTL through RTL simulation, logic synthesis, physical design, routing, final reporting, and GDSII generation.
 
 The project was implemented using open-source EDA tools and the SkyWater SKY130 technology.
 
@@ -92,7 +92,7 @@ The final output is:
 2. DESIGN
 ============================================================
 
-The design implemented in this project is an 8-bit
+The design implemented in this project is an 32-bit
 Multiply-Accumulate (MAC) block.
 
 The top-level module is:
@@ -108,7 +108,7 @@ The RTL design is organized into the following modules:
 
 The design contains:
 
-- 8-bit multiplication
+- 32-bit multiplication
 - Accumulation
 - Pipeline registers
 - Clocked logic
@@ -1229,7 +1229,7 @@ Troubleshooting:
 31. PROJECT OUTCOME
 ============================================================
 
-The 8-bit MAC design was successfully taken through a complete
+The 32-bit MAC design was successfully taken through a complete
 ASIC physical design flow.
 
 The final flow included:
