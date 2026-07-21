@@ -1,0 +1,1039 @@
+# 09 - Final GDS Generation
+
+## 1. Purpose
+
+The final stage of the RTL-to-GDS flow converts the completed physical design into a final GDSII layout file.
+
+GDSII is the standard file format used to represent the physical layout of an integrated circuit.
+
+The final output of this project is:
+
+6_final.gds
+
+This file contains the physical layout of the MAC design after:
+
+- RTL design
+- RTL simulation
+- Logic synthesis
+- Floorplanning
+- Power distribution network generation
+- Placement
+- Clock Tree Synthesis
+- Global Routing
+- Detailed Routing
+- Filler-cell insertion
+- Final merging
+
+The overall flow is:
+
+RTL
+    |
+    v
+Simulation
+    |
+    v
+Yosys Synthesis
+    |
+    v
+Floorplanning
+    |
+    v
+Placement
+    |
+    v
+Clock Tree Synthesis
+    |
+    v
+Global Routing
+    |
+    v
+Detailed Routing
+    |
+    v
+Filler Cells
+    |
+    v
+Final Merge
+    |
+    v
+GDSII
+    |
+    v
+6_final.gds
+
+
+---
+
+# 2. Starting Point
+
+The previous stage was Detailed Routing.
+
+The main output was:
+
+5_2_route.odb
+
+This database contained the design after detailed routing.
+
+At this point:
+
+- Standard cells were placed
+- Clock tree was implemented
+- Signal nets were routed
+- Metal routing was created
+- Vias were placed
+- Routing DRC was checked
+
+However, the design was not yet in its final GDSII form.
+
+Additional physical preparation was required.
+
+
+---
+
+# 3. Why Filler Cells Are Required
+
+Standard-cell rows contain gaps between placed cells.
+
+For example:
+
++------+    +------+    +------+
+| Cell |    | Cell |    | Cell |
++------+    +------+    +------+
+
+There may be empty spaces between the cells.
+
+Filler cells are inserted into these gaps.
+
+After filler insertion:
+
++------+ +--+ +------+ +--+ +------+
+| Cell | |F | | Cell | |F | | Cell |
++------+ +--+ +------+ +--+ +------+
+
+Filler cells help maintain the continuity of:
+
+- Power rails
+- Ground rails
+- Well structures
+- Implant regions
+
+The exact requirements depend on the standard-cell library.
+
+
+---
+
+# 4. Filler Cell Insertion
+
+The flow performs filler-cell insertion after detailed routing.
+
+The detailed routing result:
+
+5_2_route.odb
+
+is used as an input.
+
+The filler-cell stage generates:
+
+5_3_fillcell.odb
+
+The flow is:
+
+5_2_route.odb
+       |
+       v
+Filler Cell Insertion
+       |
+       v
+5_3_fillcell.odb
+
+
+---
+
+# 5. Why Filler Cells Are Added Near the End
+
+Filler cells are normally inserted after the main placement and routing operations.
+
+The reason is that filler cells are not functional logic.
+
+They are physical structures.
+
+If filler cells were inserted too early, later placement and optimization stages could move or modify the design.
+
+Therefore, filler cells are generally added after the main physical implementation is complete.
+
+
+---
+
+# 6. Filler Cell Output
+
+The flow generated:
+
+5_3_fillcell.odb
+
+This is the OpenROAD database after filler-cell insertion.
+
+The next stage produced:
+
+6_1_fill.odb
+
+The flow therefore becomes:
+
+5_2_route.odb
+       |
+       v
+5_3_fillcell.odb
+       |
+       v
+6_1_fill.odb
+
+
+---
+
+# 7. Why There Are Multiple Final-Stage Databases
+
+OpenROAD Flow Scripts separates the physical implementation process into multiple stages.
+
+Each stage creates a database.
+
+Examples:
+
+1_synth.odb
+2_4_floorplan_pdn.odb
+3_5_place_dp.odb
+4_cts.odb
+5_1_grt.odb
+5_2_route.odb
+5_3_fillcell.odb
+6_1_fill.odb
+6_final.odb
+
+Each ODB file represents the design at a particular point in the physical design flow.
+
+
+---
+
+# 8. What Is ODB?
+
+ODB means OpenDB.
+
+OpenDB is the database format used by OpenROAD to represent the physical design.
+
+It stores information about the physical implementation.
+
+For example:
+
+- Cells
+- Nets
+- Placement
+- Routing
+- Metal layers
+- Vias
+- Physical structures
+- Technology information
+
+The ODB is primarily used by the OpenROAD physical design tools.
+
+The final GDSII is a different format intended for layout exchange and fabrication-related workflows.
+
+
+---
+
+# 9. Final Merge
+
+After filler insertion, the design goes through a final merge stage.
+
+The merge stage combines the physical design information required for final layout generation.
+
+The resulting final database is:
+
+6_final.odb
+
+The flow becomes:
+
+5_2_route.odb
+       |
+       v
+5_3_fillcell.odb
+       |
+       v
+6_1_fill.odb
+       |
+       v
+Final Merge
+       |
+       v
+6_final.odb
+
+
+---
+
+# 10. Why Final Merge Is Required
+
+The physical design consists of different types of physical information.
+
+Examples include:
+
+- Standard cells
+- Filler cells
+- Routing
+- Power structures
+- Technology layers
+
+The final merge stage prepares the complete physical design for final output generation.
+
+The resulting:
+
+6_final.odb
+
+represents the final OpenROAD physical design database.
+
+
+---
+
+# 11. Final GDS Generation
+
+The final GDSII file generated by the flow is:
+
+6_final.gds
+
+GDSII is a layout representation containing geometric information for the physical chip.
+
+The GDS contains physical layout information such as:
+
+- Cell geometries
+- Metal layers
+- Via structures
+- Physical shapes
+- Standard-cell layout
+- Routing structures
+
+
+---
+
+# 12. GDSII
+
+GDSII is a widely used format for integrated-circuit layout data.
+
+It represents the physical layout as geometric shapes organized into layers.
+
+A simplified representation is:
+
+Layer 1
+---------------------
+
+Layer 2
+    |
+    |
+    +----------------
+
+Layer 3
+---------------------
+
+Different layers represent different physical structures.
+
+The exact meaning of each layer is defined by the technology's layer map.
+
+
+---
+
+# 13. Final GDS File
+
+The final file generated in this project was:
+
+6_final.gds
+
+The file was located at:
+
+results/sky130hd/mac_top/base/6_final.gds
+
+The complete path inside the WSL environment was:
+
+~/OpenROAD-flow-scripts/flow/results/sky130hd/mac_top/base/6_final.gds
+
+
+---
+
+# 14. Finding the Final GDS
+
+The file can be located using:
+
+find ~/OpenROAD-flow-scripts/flow -name "6_final.gds"
+
+The result is:
+
+~/OpenROAD-flow-scripts/flow/results/sky130hd/mac_top/base/6_final.gds
+
+
+---
+
+# 15. Copying the GDS to the Windows Desktop
+
+The final GDS was copied to the project folder on the Windows Desktop.
+
+The destination was:
+
+/mnt/c/Users/user/Desktop/mac-rtl-to-gds-openroad/results/
+
+The GDS file was:
+
+6_final.gds
+
+
+---
+
+# 16. Checking the Final GDS
+
+The file was checked using:
+
+ls -lh /mnt/c/Users/user/Desktop/mac-rtl-to-gds-openroad/results/
+
+The output included:
+
+6_final.gds
+
+The final GDS file size was approximately:
+
+4.7 MB
+
+The exact file size can vary depending on the design and tool version.
+
+
+---
+
+# 17. Final Output Files
+
+The final results directory contained:
+
+6_final.def
+6_final.gds
+6_final.odb
+6_final.sdc
+6_final.spef
+6_final.v
+
+
+---
+
+# 18. 6_final.gds
+
+This is the final GDSII layout file.
+
+This is the most important final physical-layout output.
+
+It represents the final physical implementation of the design.
+
+This is the file that can be opened in a GDS/layout viewer.
+
+
+---
+
+# 19. 6_final.odb
+
+This is the final OpenDB physical design database.
+
+It contains the final design representation used by OpenROAD.
+
+It can be used for further analysis using OpenROAD/OpenDB-compatible tools.
+
+
+---
+
+# 20. 6_final.def
+
+DEF stands for Design Exchange Format.
+
+The DEF file describes the physical design in a textual physical-design format.
+
+It can contain information about:
+
+- Components
+- Nets
+- Placement
+- Routing
+- Physical structures
+
+The file generated was:
+
+6_final.def
+
+
+---
+
+# 21. 6_final.sdc
+
+This is the final Synopsys Design Constraints file.
+
+It contains timing constraints associated with the final design.
+
+The file is:
+
+6_final.sdc
+
+
+---
+
+# 22. 6_final.spef
+
+SPEF stands for Standard Parasitic Exchange Format.
+
+The file contains extracted parasitic information.
+
+Parasitics represent effects such as:
+
+- Wire resistance
+- Wire capacitance
+
+These parasitics are important for post-layout timing analysis.
+
+The generated file was:
+
+6_final.spef
+
+
+---
+
+# 23. 6_final.v
+
+This is the final Verilog representation generated by the flow.
+
+It represents the final netlist after physical implementation-related processing.
+
+The file was:
+
+6_final.v
+
+
+---
+
+# 24. Final Reports
+
+The final reporting stage generated:
+
+6_finish.rpt
+
+The report was located at:
+
+reports/sky130hd/mac_top/base/6_finish.rpt
+
+The report contains final physical-design information.
+
+It can be viewed using:
+
+cat reports/sky130hd/mac_top/base/6_finish.rpt
+
+or:
+
+less reports/sky130hd/mac_top/base/6_finish.rpt
+
+
+---
+
+# 25. Final Physical Design Images
+
+The flow also generated visualization files.
+
+Examples include:
+
+final_all.webp
+
+final_clocks.webp
+
+final_congestion.webp
+
+final_ir_drop.webp
+
+final_placement.webp
+
+final_routing.webp
+
+final_worst_path.webp
+
+These images were copied into the project:
+
+screenshots/
+
+The images provide visual evidence of the physical implementation.
+
+
+---
+
+# 26. Final Routing Visualization
+
+The file:
+
+final_routing.webp
+
+shows the final routing visualization.
+
+This is useful for demonstrating that the design went through the physical routing stages.
+
+
+---
+
+# 27. Final Placement Visualization
+
+The file:
+
+final_placement.webp
+
+shows the physical placement of the cells.
+
+It can be used as a project screenshot in documentation.
+
+
+---
+
+# 28. Final Congestion Visualization
+
+The file:
+
+final_congestion.webp
+
+shows routing congestion information.
+
+It helps visualize whether the design experienced routing congestion.
+
+
+---
+
+# 29. Final Clock Visualization
+
+The files:
+
+final_clocks.webp
+
+cts_default_clk.webp
+
+cts_default_clk_layout.webp
+
+provide visualization of the clock structure and clock tree.
+
+
+---
+
+# 30. Final Worst Path Visualization
+
+The file:
+
+final_worst_path.webp
+
+provides a visualization related to the worst timing path.
+
+This is useful when explaining timing analysis in the project.
+
+
+---
+
+# 31. Final IR Drop Visualization
+
+The file:
+
+final_ir_drop.webp
+
+provides a visualization of IR-drop analysis information.
+
+IR drop refers to voltage drop caused by resistance in the power delivery network.
+
+
+---
+
+# 32. The Finish Target
+
+Initially, an attempt was made to run:
+
+make DESIGN_CONFIG=designs/mac/config.mk 6_report
+
+This resulted in:
+
+make: *** No rule to make target '6_report'. Stop.
+
+The reason was that `6_report` is not exposed as a standalone Make target in the way the command was being called.
+
+The Makefile showed that the reporting stage is part of the final `finish` flow.
+
+
+---
+
+# 33. Correct Final Command
+
+The correct command used was:
+
+make DESIGN_CONFIG=designs/mac/config.mk finish
+
+This command runs the remaining final stages required by the flow.
+
+The output showed:
+
+6_1_fill
+
+6_1_merge
+
+6_report
+
+The important point is that `6_report` was executed internally as part of the `finish` target.
+
+
+---
+
+# 34. Final Finish Command
+
+The command was:
+
+make DESIGN_CONFIG=designs/mac/config.mk finish
+
+
+The flow executed the remaining required stages.
+
+The final output included:
+
+6_1_fill
+6_1_merge
+6_report
+
+
+---
+
+# 35. Final Flow Execution
+
+The final flow was:
+
+5_2_route
+       |
+       v
+5_3_fillcell
+       |
+       v
+6_1_fill
+       |
+       v
+6_1_merge
+       |
+       v
+6_report
+       |
+       v
+Final Outputs
+
+
+---
+
+# 36. Final Make Output
+
+The final command:
+
+make DESIGN_CONFIG=designs/mac/config.mk finish
+
+produced a flow summary.
+
+The summary showed that the project successfully completed all stages.
+
+The final stages included:
+
+6_1_fill
+6_1_merge
+6_report
+
+The total flow execution time was approximately:
+
+360 seconds
+
+The exact time depends on the system.
+
+
+---
+
+# 37. Final Results
+
+The final project contained:
+
+6_final.gds
+
+6_final.odb
+
+6_final.def
+
+6_final.sdc
+
+6_final.spef
+
+6_final.v
+
+
+These files represent the completed physical implementation.
+
+
+---
+
+# 38. Final RTL-to-GDS Flow
+
+The complete project flow is:
+
+RTL
+    |
+    v
+RTL Simulation
+    |
+    v
+Yosys Synthesis
+    |
+    v
+Floorplanning
+    |
+    v
+Power Distribution Network
+    |
+    v
+Placement
+    |
+    v
+Clock Tree Synthesis
+    |
+    v
+Global Routing
+    |
+    v
+Detailed Routing
+    |
+    v
+Filler Cell Insertion
+    |
+    v
+Final Merge
+    |
+    v
+Final Reporting
+    |
+    v
+GDSII
+    |
+    v
+6_final.gds
+
+
+---
+
+# 39. Complete File Flow
+
+The important physical design files generated during the flow were:
+
+1_synth.odb
+    |
+    v
+2_1_floorplan.odb
+    |
+    v
+2_2_floorplan_macro.odb
+    |
+    v
+2_3_floorplan_tapcell.odb
+    |
+    v
+2_4_floorplan_pdn.odb
+    |
+    v
+3_1_place_gp_skip_io.odb
+    |
+    v
+3_2_place_iop.odb
+    |
+    v
+3_3_place_gp.odb
+    |
+    v
+3_4_place_resized.odb
+    |
+    v
+3_5_place_dp.odb
+    |
+    v
+4_1_cts.odb
+    |
+    v
+5_1_grt.odb
+    |
+    v
+5_2_route.odb
+    |
+    v
+5_3_fillcell.odb
+    |
+    v
+6_1_fill.odb
+    |
+    v
+6_final.odb
+    |
+    v
+6_final.gds
+
+
+---
+
+# 40. Final Project Result
+
+The project successfully demonstrated an RTL-to-GDS physical design flow.
+
+The design started from RTL source files:
+
+mac_top.v
+mac_multiplier.v
+pipeline_register.v
+
+The design was simulated and then synthesized using Yosys.
+
+The synthesized design was physically implemented using OpenROAD.
+
+The physical implementation included:
+
+- Floorplanning
+- PDN generation
+- Placement
+- Clock Tree Synthesis
+- Global Routing
+- Detailed Routing
+- Filler-cell insertion
+- Final merge
+- GDSII generation
+
+The final output was:
+
+6_final.gds
+
+
+---
+
+# 41. Toolchain Used
+
+The project used the following tools and technologies:
+
+RTL simulation:
+Icarus Verilog
+
+Waveform viewing:
+GTKWave
+
+Logic synthesis:
+Yosys
+
+Physical design:
+OpenROAD
+
+Standard-cell technology:
+SkyWater SKY130
+
+Standard-cell library:
+sky130hd
+
+Containerization:
+Docker
+
+Operating environment:
+WSL2
+
+Operating system:
+Windows with WSL2
+
+
+---
+
+# 42. Final Project Directory
+
+The final portfolio repository was organized as:
+
+mac-rtl-to-gds-openroad/
+
+├── rtl/
+│   ├── mac_top.v
+│   ├── mac_multiplier.v
+│   └── pipeline_register.v
+│
+├── tb/
+│   └── mac_tb.v
+│
+├── constraints/
+│   └── mac_top.sdc
+│
+├── config/
+│   └── config.mk
+│
+├── results/
+│   ├── 6_final.def
+│   ├── 6_final.gds
+│   ├── 6_final.odb
+│   ├── 6_final.sdc
+│   ├── 6_final.spef
+│   └── 6_final.v
+│
+├── reports/
+│   ├── 2_floorplan_final.rpt
+│   ├── 3_detailed_place.rpt
+│   ├── 3_global_place.rpt
+│   ├── 3_resizer.rpt
+│   ├── 4_cts_final.rpt
+│   ├── 5_global_route.rpt
+│   ├── 5_route_drc.rpt
+│   ├── 6_finish.rpt
+│   ├── drt_antennas.log
+│   ├── grt_antennas.log
+│   ├── synth_check.txt
+│   └── synth_stat.txt
+│
+├── screenshots/
+│   ├── final_all.webp
+│   ├── final_clocks.webp
+│   ├── final_congestion.webp
+│   ├── final_ir_drop.webp
+│   ├── final_placement.webp
+│   ├── final_routing.webp
+│   └── final_worst_path.webp
+│
+├── scripts/
+│   ├── 01_rtl_simulation.sh
+│   ├── 02_synthesis.sh
+│   ├── 03_floorplan.sh
+│   ├── 04_placement.sh
+│   ├── 05_cts.sh
+│   ├── 06_global_route.sh
+│   ├── 07_detailed_route.sh
+│   └── 08_final_gds.sh
+│
+├── docs/
+│   ├── 01_environment_setup.md
+│   ├── 02_rtl_simulation.md
+│   ├── 03_yosys_synthesis.md
+│   ├── 04_floorplanning.md
+│   ├── 05_placement.md
+│   ├── 06_clock_tree_synthesis.md
+│   ├── 07_global_routing.md
+│   ├── 08_detailed_routing.md
+│   ├── 09_final_gds.md
+│   └── 10_troubleshooting.md
+│
+└── README.md
+
+
+---
+
+# 43. Final Achievement
+
+The final achievement of this project was:
+
+RTL-to-GDS implementation of a MAC design using an open-source ASIC flow.
+
+The final physical layout was successfully generated as:
+
+6_final.gds
+
+The project demonstrated the use of:
+
+- Verilog
+- RTL simulation
+- Icarus Verilog
+- GTKWave
+- Yosys
+- OpenROAD
+- SKY130
+- Docker
+- WSL2
+
+The project also documented the complete physical design process and troubleshooting performed during implementation.
